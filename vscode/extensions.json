@@ -1,0 +1,48 @@
+{
+    "extensions": [
+        {
+            "id": "alefragnani.bookmarks",
+            "description": "Create bookmarks on lines in files and jump between them."
+        },
+        {
+            "id": "alefragnani.project-manager",
+            "description": "Save favorite project folders and switch between them from a list."
+        },
+        {
+            "id": "anthropic.claude-code",
+            "description": "Claude Code agentic coding assistant inside VS Code."
+        },
+        {
+            "id": "jtavin.ldif",
+            "description": "Syntax highlighting for LDIF files."
+        },
+        {
+            "id": "marp-team.marp-vscode",
+            "description": "Write slide decks in Markdown and preview them."
+        },
+        {
+            "id": "mhutchie.git-graph",
+            "description": "View the repository's git history as a graph."
+        },
+        {
+            "id": "ms-dotnettools.csdevkit",
+            "description": "C# and .NET development tools."
+        },
+        {
+            "id": "pkief.material-icon-theme",
+            "description": "Material Design file and folder icons."
+        },
+        {
+            "id": "rhalaly.scope-to-this",
+            "description": "Limit the Explorer view to a single folder."
+        },
+        {
+            "id": "streetsidesoftware.code-spell-checker",
+            "description": "Spell checker for code and comments."
+        },
+        {
+            "id": "tomoki1207.pdf",
+            "description": "View PDF files in the editor."
+        }
+    ]
+}
