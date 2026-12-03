@@ -17,14 +17,6 @@
             }
         },
         {
-            "source": "scripts/Initialize-Environment.ps1",
-            "destination": {
-                "windows": "~/bin/Initialize-Environment.ps1",
-                "macos": "~/.local/bin/Initialize-Environment.ps1",
-                "linux": "~/.local/bin/Initialize-Environment.ps1"
-            }
-        },
-        {
             "source": "scripts/Restart-AutoHotkey.ps1",
             "destination": {
                 "windows": "~/bin/Restart-AutoHotkey.ps1"
