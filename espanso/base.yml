@@ -26,6 +26,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "desc"
+    replace: "description"
+    word: true
+    propagate_case: true
+
   - trigger: "eng"
     replace: "engineer"
     word: true
@@ -36,6 +41,11 @@ matches:
     word: true
     propagate_case: true
 
+  - trigger: "mic"
+    replace: "Microsoft"
+    word: true
+    propagate_case: true
+
   - trigger: "repo"
     replace: "repository"
     word: true
@@ -43,6 +53,11 @@ matches:
 
   - trigger: "sch"
     replace: "schedule"
+    word: true
+    propagate_case: true
+
+  - trigger: "stru"
+    replace: "structure"
     word: true
     propagate_case: true
 
