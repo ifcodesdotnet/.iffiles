@@ -21,12 +21,14 @@ Nothing happens by convention or directory structure. If a file is deployed, it'
 
 Follow these steps in order on any new machine. All commands are run from the root of this repository, using `pwsh` (not `powershell.exe`).
 
-1. **Install PowerShell Core**, if you don't already have it — see [Prerequisites](#prerequisites).
-2. **Clone this repository to `~/.iffiles`** and open a `pwsh` prompt in its root folder. The scripts, profile, and hotkeys expect this exact path:
+1. **Clone this repository to `~/.iffiles`**. The scripts, profile, and hotkeys expect this exact path:
 
    ```shell
    git clone git@github.com:ifcodesdotnet/.iffiles.git ~/.iffiles
    ```
+
+2. **Install PowerShell Core**, if you don't already have it, with the install script for your OS — see [Prerequisites](#prerequisites). Then open a `pwsh` prompt in the repository's root folder.
+
 3. **Run `Initialize-Environment.ps1`** to install the `Environment` helper module. This is a one-time setup step (rerun only when the module itself changes):
 
    ```powershell
@@ -90,11 +92,27 @@ If an OS key is omitted, that file simply isn't deployed on that OS. For example
 
 ## Prerequisites
 
-All scripts in this repository are written for **PowerShell Core (`pwsh`)**, not Windows PowerShell (`powershell.exe`). Install it before running anything here:
+All scripts in this repository are written for **PowerShell Core (`pwsh`)**, not Windows PowerShell (`powershell.exe`). Install it before running anything here.
 
-- **Windows**: `winget install --id Microsoft.PowerShell --source winget`
-- **macOS**: `brew install --cask powershell`
-- **Linux**: see the [official installation instructions](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-linux) for your distribution
+[powershell/install/](powershell/install/) has a bootstrap script for each OS. Each one installs PowerShell the way Microsoft recommends, so it stays updated with the system's package manager, and is safe to rerun. Run them from the root of the repository:
+
+- **Windows** ([windows.ps1](powershell/install/windows.ps1)): installs through winget. Run it with the built-in Windows PowerShell 5.1, since `pwsh` isn't installed yet. Requires winget ("App Installer" from the Microsoft Store).
+
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\powershell\install\windows.ps1
+  ```
+
+- **macOS** ([macos.sh](powershell/install/macos.sh)): installs through Homebrew. Requires [Homebrew](https://brew.sh).
+
+  ```shell
+  ./powershell/install/macos.sh
+  ```
+
+- **Debian** ([debian.sh](powershell/install/debian.sh)): registers Microsoft's APT repository and installs through APT. Uses `sudo`. It works on any Debian release Microsoft publishes a repository for, and stops with an error if there isn't one for yours yet.
+
+  ```shell
+  ./powershell/install/debian.sh
+  ```
 
 Verify it's installed and on your `PATH`:
 
