@@ -6,6 +6,7 @@
 
     "workbench.sideBar.location": "right",
     "workbench.iconTheme": "material-icon-theme",
+    "workbench.editor.doubleClickTabToToggleEditorGroupSizes": "maximize",
 
     "window.titleBarStyle": "native",
     "window.menuBarVisibility": "toggle",
