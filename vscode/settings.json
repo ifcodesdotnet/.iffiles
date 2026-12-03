@@ -5,6 +5,7 @@
     "editor.stickyScroll.enabled": false,
 
     "workbench.sideBar.location": "right",
+    "workbench.iconTheme": "material-icon-theme",
 
     "window.titleBarStyle": "native",
     "window.menuBarVisibility": "toggle",
