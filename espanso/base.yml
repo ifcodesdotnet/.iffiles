@@ -10,16 +10,22 @@
 matches:
   # Hotstrings for words I hate spelling.
   #
-  # These use `word: true`, so they only expand when the trigger is typed
-  # as a whole word. Type the trigger, then a space or punctuation:
+  # Type the trigger, then a space or punctuation:
   #   "sch " -> "schedule "
   #   "sch." -> "schedule."
   # `propagate_case: true` keeps your capitalisation, so they work as the
   # first word of a sentence too:
   #   "Sch " -> "Schedule "
   #   "SCH " -> "SCHEDULE "
-  # Words that contain the trigger are left alone, e.g. "search", "engine",
-  # "maintain", "report", "schema".
+  #
+  # Most use `right_word: true`: they need a space or punctuation after the
+  # trigger, but not before it. So they still fire after Ctrl+Backspace,
+  # when espanso's idea of the previous letters is out of sync. Words that
+  # merely start with the trigger are left alone ("report", "engine",
+  # "maintain", "schema").
+  #
+  # "arch" and "mic" use `word: true` (needs a separator on both sides),
+  # because lots of words end in them: "search", "march", "dynamic", "atomic".
 
   - trigger: "arch"
     replace: "architecture"
@@ -28,17 +34,17 @@ matches:
 
   - trigger: "desc"
     replace: "description"
-    word: true
+    right_word: true
     propagate_case: true
 
   - trigger: "eng"
     replace: "engineer"
-    word: true
+    right_word: true
     propagate_case: true
 
   - trigger: "maint"
     replace: "maintenance"
-    word: true
+    right_word: true
     propagate_case: true
 
   - trigger: "mic"
@@ -48,17 +54,17 @@ matches:
 
   - trigger: "repo"
     replace: "repository"
-    word: true
+    right_word: true
     propagate_case: true
 
   - trigger: "sch"
     replace: "schedule"
-    word: true
+    right_word: true
     propagate_case: true
 
   - trigger: "stru"
     replace: "structure"
-    word: true
+    right_word: true
     propagate_case: true
 
   # Typos from typing too fast.
