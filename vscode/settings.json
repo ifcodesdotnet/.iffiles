@@ -8,6 +8,8 @@
     "workbench.iconTheme": "material-icon-theme",
     "workbench.editor.doubleClickTabToToggleEditorGroupSizes": "maximize",
 
+    "diffEditor.useInlineViewWhenSpaceIsLimited": false,
+
     "window.titleBarStyle": "native",
     "window.menuBarVisibility": "toggle",
     "window.customTitleBarVisibility": "never",
