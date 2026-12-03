@@ -1,6 +1,6 @@
 # .iffiles
 
-.iffiles is my personal dotfiles repository for Windows, Linux, and macOS.
+.iffiles is my personal dotfiles repository for Windows, Debian, and macOS.
 
 Instead of using symbolic links, I organize my configuration files with explicit manifests that define exactly what gets deployed and where it belongs. Everything is deployed using PowerShell Core, giving me a simple, predictable way to keep my development environment consistent across machines.
 
@@ -12,7 +12,7 @@ A few ideas guide how this repository is organized:
 
 - **Explicit over implicit**: Every deployed file is listed in a manifest.
 - **Copy, don't symlink**: Configuration files are copied to their destinations instead of being linked.
-- **Cross-platform**: The same repository works across Windows, Linux, and macOS.
+- **Cross-platform**: The same repository works across Windows, Debian, and macOS.
 - **PowerShell first**: Deployment is handled entirely with PowerShell Core.
 
 Nothing happens by convention or directory structure. If a file is deployed, it's because it was intentionally declared in a manifest.
@@ -29,7 +29,7 @@ Follow these steps in order on any new machine. All commands are run from the ro
 
 2. **Install PowerShell Core**, if you don't already have it, with the install script for your OS — see [Prerequisites](#prerequisites). Then open a `pwsh` prompt in the repository's root folder.
 
-3. **Run `Initialize-Environment.ps1`** to install the `Environment` helper module. This is a one-time setup step (rerun only when the module itself changes):
+3. **Run `Initialize-Environment.ps1`** to install the `Environment` helper module. This is a one-time setup step; after this, `Set-Dotfiles.ps1` keeps the module up to date:
 
    ```powershell
    pwsh ./powershell/scripts/Initialize-Environment.ps1
@@ -41,7 +41,7 @@ Follow these steps in order on any new machine. All commands are run from the ro
    pwsh ./powershell/scripts/Set-Dotfiles.ps1
    ```
 
-That's it your environment is provisioned. Whenever you pull new changes from this repository, redeploy them by running steps 3 and 4 again (step 3 only matters if `Environment.psm1` changed; step 4 is safe and needed every time).
+That's it your environment is provisioned. Whenever you pull new changes from this repository, redeploy them by running step 4 again. Step 3 is never needed again.
 
 ## Repository Layout
 
@@ -60,6 +60,8 @@ Each application has its own directory containing its configuration files and a 
 │   └── ...
 └── ...
 ```
+
+Some files can never be deployed, because they don't belong at a path on disk. Their directories have no `manifest.json`, so `Set-Dotfiles.ps1` skips them. They are kept here only so they're versioned with everything else.
 
 ## Manifest Format
 
@@ -142,7 +144,10 @@ From that point on, the module is loaded by name (`Import-Module Environment`) l
 
 **You must run this before running `Set-Dotfiles.ps1` for the first time**, since `Set-Dotfiles.ps1` starts with `Import-Module Environment` and will fail if the module isn't installed yet.
 
-Because `Initialize-Environment.ps1` copies the module rather than linking it, you need to **rerun it any time `Environment.psm1` changes** in the repository (e.g. after pulling new commits) to pick up the update. Editing the installed copy directly has no effect on the repository, and vice versa.
+After that first run you don't need `Initialize-Environment.ps1` again. `Environment.psm1` is also listed in [powershell/manifest.json](powershell/manifest.json), so it is deployed like any other configuration file:
+
+- `Set-Dotfiles.ps1` copies the latest `Environment.psm1` from the repository over the installed module.
+- `Update-Dotfiles.ps1` copies the installed module back into the repository. If you edit the installed copy, the change shows up in `git diff`.
 
 User module install location:
 
