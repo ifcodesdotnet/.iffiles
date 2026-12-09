@@ -42,7 +42,7 @@ Personal dotfiles for Windows, Debian, and macOS. Configuration files are **copi
 
 ## Scripts
 
-All in `powershell/`:
+Scripts that manage the dotfiles themselves are all in `powershell/`:
 
 - `scripts/Set-Dotfiles.ps1` copies every manifest's files from the repository to their destinations on the current OS.
 - `scripts/Update-Dotfiles.ps1` does the reverse: it copies deployed files back over their sources in the repository.
@@ -50,6 +50,8 @@ All in `powershell/`:
 - `modules/Environment.psm1` exports `Get-OperatingSystem` and `Resolve-HomePath`. Both dotfiles scripts start with `Import-Module Environment`.
 - `scripts/Start-AutoHotkey.ps1`, `Stop-AutoHotkey.ps1`, and `Restart-AutoHotkey.ps1` manage the AutoHotkey scripts in the Windows Startup folder.
 - `install/` holds one script per OS that installs PowerShell itself.
+
+Scripts for one application live in that application's directory, such as `grub/scripts/`. They run from the repository and aren't deployed unless their manifest lists them.
 
 Don't run `Set-Dotfiles.ps1` or `Update-Dotfiles.ps1` unless asked. The first overwrites files on the machine, and the second overwrites files in the repository.
 
