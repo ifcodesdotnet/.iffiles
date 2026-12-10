@@ -25,8 +25,10 @@ Personal dotfiles for Windows, Debian, and macOS. Configuration files are **copi
     "files": [
         {
             "source": "init.lua",
-            "destination": {
-                "macos": "~/.hammerspoon/init.lua"
+            "targets": {
+                "macos": {
+                    "path": "~/.hammerspoon/init.lua"
+                }
             }
         }
     ]
@@ -34,7 +36,8 @@ Personal dotfiles for Windows, Debian, and macOS. Configuration files are **copi
 ```
 
 - `source` is relative to the directory containing the manifest.
-- `destination` maps `windows`, `macos`, and `linux` to a path. `~` means the user's home directory. Leave out an OS key to skip that OS.
+- `targets` maps `windows`, `macos`, and `linux` to objects containing a `path` and an optional `requiresElevation` flag. `~` means the user's home directory. Leave out an OS key to skip that OS. `requiresElevation` defaults to `false`.
+- The `requiresElevation` flag is supported only for Linux deployment by `Set-Dotfiles.ps1`; elevated deployment uses `sudo install` and creates files with mode `0644`. `Update-Dotfiles.ps1` copies elevated destinations back without `sudo`, which works because they are deployed with mode `0644`.
 - When you add a file that should be deployed, add its manifest entry in the same change. When you rename or move one, update its entry.
 - Only add a file to a manifest if it works from its destination. A script that finds other files relative to `$PSScriptRoot` usually only works from inside the repository.
 - Removing an entry doesn't delete copies already deployed, because `Set-Dotfiles.ps1` never deletes files. Say so when you remove one.

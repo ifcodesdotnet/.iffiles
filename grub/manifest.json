@@ -1,0 +1,13 @@
+{
+    "files": [
+        {
+            "source": "99-silent-boot.cfg",
+            "targets": {
+                "linux": {
+                    "path": "/etc/default/grub.d/99-silent-boot.cfg",
+                    "requiresElevation": true
+                }
+            }
+        }
+    ]
+}

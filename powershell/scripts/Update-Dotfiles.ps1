@@ -1,35 +1,35 @@
 Import-Module Environment
 
 function Update-Dotfiles {
-    $repository = Join-Path $HOME '.iffiles'
+    $repositoryPath = Join-Path $HOME '.iffiles'
 
-    if (-not (Test-Path $repository)) {
-        throw "Dotfiles repository not found at '$repository'. Clone it to ~/.iffiles and try again."
+    if (-not (Test-Path $repositoryPath)) {
+        throw "Dotfiles repository not found at '$repositoryPath'. Clone it to ~/.iffiles and try again."
     }
 
-    $manifestFiles = Get-ChildItem -Path $repository -Recurse -Filter "manifest.json"
+    $manifestFiles = Get-ChildItem -Path $repositoryPath -Recurse -Filter "manifest.json"
+
+    $operatingSystem = Get-OperatingSystem
 
     foreach ($manifestFile in $manifestFiles) {
 
         $manifest = Get-Content $manifestFile.FullName | ConvertFrom-Json
 
-        $operatingSystem = Get-OperatingSystem
+        foreach ($entry in $manifest.files) {
+            $target = $entry.targets.$operatingSystem
 
-        foreach ($file in $manifest.files) {
-
-            if ([string]::IsNullOrWhiteSpace($file.destination.$operatingSystem)) {
+            if ($null -eq $target -or [string]::IsNullOrWhiteSpace($target.path)) {
                 continue
             }
 
-            $source = Resolve-HomePath $file.destination.$operatingSystem
+            $sourcePath = Join-Path $manifestFile.DirectoryName $entry.source
+            $targetPath = Resolve-HomePath $target.path
 
-            $destination = Join-Path $manifestFile.DirectoryName $file.source
-
-            if (-not (Test-Path $source)) {
+            if (-not (Test-Path $targetPath)) {
                 continue
             }
 
-            Copy-Item -Path $source -Destination $destination -Force
+            Copy-Item -Path $targetPath -Destination $sourcePath -Force
         }
     }
 }

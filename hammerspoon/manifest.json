@@ -2,8 +2,10 @@
     "files": [
         {
             "source": "init.lua",
-            "destination": {
-                "macos": "~/.hammerspoon/init.lua"
+            "targets": {
+                "macos": {
+                    "path": "~/.hammerspoon/init.lua"
+                }
             }
         }
     ]

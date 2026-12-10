@@ -2,18 +2,30 @@
     "files": [
         {
             "source": "settings.json",
-            "destination": {
-                "windows": "~/AppData/Roaming/Code/User/settings.json",
-                "macos": "~/Library/Application Support/Code/User/settings.json",
-                "linux": "~/.config/Code/User/settings.json"
+            "targets": {
+                "windows": {
+                    "path": "~/AppData/Roaming/Code/User/settings.json"
+                },
+                "macos": {
+                    "path": "~/Library/Application Support/Code/User/settings.json"
+                },
+                "linux": {
+                    "path": "~/.config/Code/User/settings.json"
+                }
             }
         },
         {
             "source": "keybindings.json",
-            "destination": {
-                "windows": "~/AppData/Roaming/Code/User/keybindings.json",
-                "macos": "~/Library/Application Support/Code/User/keybindings.json",
-                "linux": "~/.config/Code/User/keybindings.json"
+            "targets": {
+                "windows": {
+                    "path": "~/AppData/Roaming/Code/User/keybindings.json"
+                },
+                "macos": {
+                    "path": "~/Library/Application Support/Code/User/keybindings.json"
+                },
+                "linux": {
+                    "path": "~/.config/Code/User/keybindings.json"
+                }
             }
         }
     ]

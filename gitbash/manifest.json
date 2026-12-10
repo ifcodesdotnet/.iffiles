@@ -2,14 +2,18 @@
     "files": [
         {
             "source": ".bashrc",
-            "destination": {
-                "windows": "~/.bashrc"
+            "targets": {
+                "windows": {
+                    "path": "~/.bashrc"
+                }
             }
         },
         {
             "source": ".bash_profile",
-            "destination": {
-                "windows": "~/.bash_profile"
+            "targets": {
+                "windows": {
+                    "path": "~/.bash_profile"
+                }
             }
         }
     ]

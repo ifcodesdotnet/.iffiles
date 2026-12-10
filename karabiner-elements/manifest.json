@@ -2,8 +2,10 @@
     "files": [
         {
             "source": "karabiner.json",
-            "destination": {
-                "macos": "~/.config/karabiner/karabiner.json"
+            "targets": {
+                "macos": {
+                    "path": "~/.config/karabiner/karabiner.json"
+                }
             }
         }
     ]

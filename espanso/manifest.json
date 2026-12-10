@@ -2,18 +2,30 @@
     "files": [
         {
             "source": "base.yml",
-            "destination": {
-                "macos": "~/.config/espanso/match/base.yml",
-                "windows": "~/AppData/Roaming/espanso/match/base.yml",
-                "linux": "~/.config/espanso/match/base.yml"
+            "targets": {
+                "macos": {
+                    "path": "~/.config/espanso/match/base.yml"
+                },
+                "windows": {
+                    "path": "~/AppData/Roaming/espanso/match/base.yml"
+                },
+                "linux": {
+                    "path": "~/.config/espanso/match/base.yml"
+                }
             }
         },
         {
             "source": "default.yml",
-            "destination": {
-                "macos": "~/.config/espanso/config/default.yml",
-                "windows": "~/AppData/Roaming/espanso/config/default.yml",
-                "linux": "~/.config/espanso/config/default.yml"
+            "targets": {
+                "macos": {
+                    "path": "~/.config/espanso/config/default.yml"
+                },
+                "windows": {
+                    "path": "~/AppData/Roaming/espanso/config/default.yml"
+                },
+                "linux": {
+                    "path": "~/.config/espanso/config/default.yml"
+                }
             }
         }
     ]

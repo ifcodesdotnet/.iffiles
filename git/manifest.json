@@ -2,10 +2,16 @@
     "files": [
         {
             "source": ".gitconfig",
-            "destination": {
-                "windows": "~/.gitconfig",
-                "macos": "~/.gitconfig",
-                "linux": "~/.gitconfig"
+            "targets": {
+                "windows": {
+                    "path": "~/.gitconfig"
+                },
+                "macos": {
+                    "path": "~/.gitconfig"
+                },
+                "linux": {
+                    "path": "~/.gitconfig"
+                }
             }
         }
     ]

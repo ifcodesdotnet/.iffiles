@@ -2,52 +2,82 @@
     "files": [
         {
             "source": "profile/Microsoft.PowerShell_profile.ps1",
-            "destination": {
-                "windows": "~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1",
-                "macos": "~/.config/powershell/Microsoft.PowerShell_profile.ps1",
-                "linux": "~/.config/powershell/Microsoft.PowerShell_profile.ps1"
+            "targets": {
+                "windows": {
+                    "path": "~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1"
+                },
+                "macos": {
+                    "path": "~/.config/powershell/Microsoft.PowerShell_profile.ps1"
+                },
+                "linux": {
+                    "path": "~/.config/powershell/Microsoft.PowerShell_profile.ps1"
+                }
             }
         },
         {
             "source": "modules/Environment.psm1",
-            "destination": {
-                "windows": "~/Documents/PowerShell/Modules/Environment/Environment.psm1",
-                "macos": "~/.local/share/powershell/Modules/Environment/Environment.psm1",
-                "linux": "~/.local/share/powershell/Modules/Environment/Environment.psm1"
+            "targets": {
+                "windows": {
+                    "path": "~/Documents/PowerShell/Modules/Environment/Environment.psm1"
+                },
+                "macos": {
+                    "path": "~/.local/share/powershell/Modules/Environment/Environment.psm1"
+                },
+                "linux": {
+                    "path": "~/.local/share/powershell/Modules/Environment/Environment.psm1"
+                }
             }
         },
         {
             "source": "scripts/Restart-AutoHotkey.ps1",
-            "destination": {
-                "windows": "~/bin/Restart-AutoHotkey.ps1"
+            "targets": {
+                "windows": {
+                    "path": "~/bin/Restart-AutoHotkey.ps1"
+                }
             }
         },
         {
             "source": "scripts/Set-Dotfiles.ps1",
-            "destination": {
-                "windows": "~/bin/Set-Dotfiles.ps1",
-                "macos": "~/.local/bin/Set-Dotfiles.ps1",
-                "linux": "~/.local/bin/Set-Dotfiles.ps1"
+            "targets": {
+                "windows": {
+                    "path": "~/bin/Set-Dotfiles.ps1"
+                },
+                "macos": {
+                    "path": "~/.local/bin/Set-Dotfiles.ps1"
+                },
+                "linux": {
+                    "path": "~/.local/bin/Set-Dotfiles.ps1"
+                }
             }
         },
         {
             "source": "scripts/Start-AutoHotkey.ps1",
-            "destination": {
-                "windows": "~/bin/Start-AutoHotkey.ps1"
+            "targets": {
+                "windows": {
+                    "path": "~/bin/Start-AutoHotkey.ps1"
+                }
             }
         },
         {
             "source": "scripts/Stop-AutoHotkey.ps1",
-            "destination": {
-                "windows": "~/bin/Stop-AutoHotkey.ps1"
+            "targets": {
+                "windows": {
+                    "path": "~/bin/Stop-AutoHotkey.ps1"
+                }
             }
         },
         {
             "source": "scripts/Update-Dotfiles.ps1",
-            "destination": {
-                "windows": "~/bin/Update-Dotfiles.ps1",
-                "macos": "~/.local/bin/Update-Dotfiles.ps1",
-                "linux": "~/.local/bin/Update-Dotfiles.ps1"
+            "targets": {
+                "windows": {
+                    "path": "~/bin/Update-Dotfiles.ps1"
+                },
+                "macos": {
+                    "path": "~/.local/bin/Update-Dotfiles.ps1"
+                },
+                "linux": {
+                    "path": "~/.local/bin/Update-Dotfiles.ps1"
+                }
             }
         }
     ]

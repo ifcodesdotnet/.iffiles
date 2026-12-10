@@ -2,44 +2,58 @@
     "files": [
         {
             "source": "scripts/hotkeys.ahk",
-            "destination": {
-                "windows": "~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/hotkeys.ahk"
+            "targets": {
+                "windows": {
+                    "path": "~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/hotkeys.ahk"
+                }
             }
         },
         {
             "source": "scripts/remaps.ahk",
-            "destination": {
-                "windows": "~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/remaps.ahk"
+            "targets": {
+                "windows": {
+                    "path": "~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/remaps.ahk"
+                }
             }
         },
         {
             "source": "scripts/snap-window-to-landscape-monitor-full.ahk",
-            "destination": {
-                "windows": "~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/snap-window-to-landscape-monitor-full.ahk"
+            "targets": {
+                "windows": {
+                    "path": "~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/snap-window-to-landscape-monitor-full.ahk"
+                }
             }
         },
         {
             "source": "scripts/snap-window-to-portrait-monitor-top.ahk",
-            "destination": {
-                "windows": "~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/snap-window-to-portrait-monitor-top.ahk"
+            "targets": {
+                "windows": {
+                    "path": "~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/snap-window-to-portrait-monitor-top.ahk"
+                }
             }
         },
         {
             "source": "scripts/snap-window-to-portrait-monitor-bottom.ahk",
-            "destination": {
-                "windows": "~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/snap-window-to-portrait-monitor-bottom.ahk"
+            "targets": {
+                "windows": {
+                    "path": "~/AppData/Roaming/Microsoft/Windows/Start Menu/Programs/Startup/snap-window-to-portrait-monitor-bottom.ahk"
+                }
             }
         },
         {
             "source": "library/GetFirstPortraitMonitorIndex.ahk",
-            "destination": {
-                "windows": "~/Documents/AutoHotkey/Lib/GetFirstPortraitMonitorIndex.ahk"
+            "targets": {
+                "windows": {
+                    "path": "~/Documents/AutoHotkey/Lib/GetFirstPortraitMonitorIndex.ahk"
+                }
             }
         },
         {
             "source": "library/WinGetPosEx.ahk",
-            "destination": {
-                "windows": "~/Documents/AutoHotkey/Lib/WinGetPosEx.ahk"
+            "targets": {
+                "windows": {
+                    "path": "~/Documents/AutoHotkey/Lib/WinGetPosEx.ahk"
+                }
             }
         }
     ]

@@ -1,38 +1,52 @@
 Import-Module Environment
 
 function Set-Dotfiles {
-    $repository = Join-Path $HOME '.iffiles'
+    $repositoryPath = Join-Path $HOME '.iffiles'
 
-    if (-not (Test-Path $repository)) {
-        throw "Dotfiles repository not found at '$repository'. Clone it to ~/.iffiles and try again."
+    if (-not (Test-Path $repositoryPath)) {
+        throw "Dotfiles repository not found at '$repositoryPath'. Clone it to ~/.iffiles and try again."
     }
 
-    $manifestFiles = Get-ChildItem -Path $repository -Recurse -Filter "manifest.json"
+    $manifestFiles = Get-ChildItem -Path $repositoryPath -Recurse -Filter "manifest.json"
+
+    $operatingSystem = Get-OperatingSystem
 
     foreach ($manifestFile in $manifestFiles) {
 
         $manifest = Get-Content $manifestFile.FullName | ConvertFrom-Json
 
-        $operatingSystem = Get-OperatingSystem
+        foreach ($entry in $manifest.files) {
+            $target = $entry.targets.$operatingSystem
 
-        foreach ($file in $manifest.files) {
-
-            if ([string]::IsNullOrWhiteSpace($file.destination.$operatingSystem)) {
+            if ($null -eq $target -or [string]::IsNullOrWhiteSpace($target.path)) {
                 continue
             }
 
-            $source = Join-Path $manifestFile.DirectoryName $file.source
+            $sourcePath = Join-Path $manifestFile.DirectoryName $entry.source
+            $targetPath = Resolve-HomePath $target.path
 
-            $destination = Resolve-HomePath $file.destination.$operatingSystem
+            if ($target.requiresElevation) {
+                if ($operatingSystem -ne 'linux') {
+                    throw "Elevated deployment is only supported on Linux: '$targetPath'."
+                }
 
-            # Create the destination folder if it doesn't already exist.
-            $parent = Split-Path $destination -Parent
+                & sudo -- install -D -m '0644' -- $sourcePath $targetPath
 
-            if (-not (Test-Path $parent)) {
-                New-Item -ItemType Directory -Path $parent -Force | Out-Null
+                if ($LASTEXITCODE -ne 0) {
+                    throw "Elevated deployment failed for '$targetPath' (exit code $LASTEXITCODE)."
+                }
+
+                continue
             }
 
-            Copy-Item -Path $source -Destination $destination -Force
+            # Copy-Item fails when the target folder is missing, so create it first.
+            $targetDirectory = Split-Path $targetPath -Parent
+
+            if (-not (Test-Path $targetDirectory)) {
+                New-Item -ItemType Directory -Path $targetDirectory -Force | Out-Null
+            }
+
+            Copy-Item -Path $sourcePath -Destination $targetPath -Force
         }
     }
 }

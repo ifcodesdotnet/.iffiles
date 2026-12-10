@@ -74,8 +74,10 @@ Example:
     "files": [
         {
             "source": "init.lua",
-            "destination": {
-                "macos": "~/.hammerspoon/init.lua"
+            "targets": {
+                "macos": {
+                    "path": "~/.hammerspoon/init.lua"
+                }
             }
         }
     ]
@@ -86,9 +88,15 @@ Example:
 
 Path to the file, relative to the directory containing the manifest.
 
-### `destination`
+### `targets`
 
-An object mapping operating system name (`windows`, `macos`, `linux`) to the path the file should be copied to on that OS. `~` is resolved to the current user's home directory.
+An object mapping operating system name (`windows`, `macos`, `linux`) to a destination configuration. Each configuration has a `path`, where `~` is resolved to the current user's home directory.
+
+### `requiresElevation`
+
+An optional boolean on a destination configuration. It defaults to `false`. Elevated deployment is supported only on Linux; do not set it for Windows or macOS. On Linux, `Set-Dotfiles.ps1` uses `sudo install` to create the destination directories and copy the file with mode `0644`.
+
+`Update-Dotfiles.ps1` copies elevated destinations back like any other file, without `sudo`, because elevated files are deployed with mode `0644` and are readable by every user. For example, [grub/manifest.json](grub/manifest.json) uses `requiresElevation` to deploy the Linux GRUB configuration.
 
 If an OS key is omitted, that file simply isn't deployed on that OS. For example, [autohotkey/manifest.json](autohotkey/manifest.json) only declares a `windows` destination, since AutoHotkey doesn't apply to macOS or Linux.
 
